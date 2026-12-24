@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10101b">
+  <title>Para Juanita 🎄</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #10101b;
+      --night-soft: #191827;
+      --rose: #ff6f9d;
+      --rose-deep: #d83f70;
+      --gold: #ffe28a;
+      --text: #fff9fb;
+      --muted: #d3cbd2;
+      --card-text: #302832;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 1.25rem;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(128, 57, 91, .2), transparent 42rem),
+        radial-gradient(ellipse at 50% 100%, rgba(28, 91, 61, .14), transparent 36rem),
+        var(--night);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      text-align: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    #snow {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 2rem, 48rem);
+      margin-inline: auto;
+      padding: clamp(2rem, 8vw, 4.5rem) 0 1.75rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 .85rem;
+      color: var(--gold);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+    }
+
+    h1 {
+      max-width: 42rem;
+      margin: 0 auto;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 8vw, 3.65rem);
+      font-weight: 500;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .intro {
+      max-width: 29rem;
+      margin: 1rem auto 1.5rem;
+      color: var(--muted);
+      font-size: clamp(.95rem, 3.8vw, 1.08rem);
+      line-height: 1.6;
+    }
+
+    .progress-wrap {
+      width: min(100%, 22rem);
+      margin: 0 auto;
+    }
+
+    #progress {
+      height: .65rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .09);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, .28);
+    }
+
+    #bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--rose-deep), var(--rose), var(--gold));
+      box-shadow: 0 0 .8rem rgba(255, 111, 157, .45);
+      transition: width .55s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    #count {
+      margin: .55rem 0 0;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .tree {
+      position: relative;
+      isolation: isolate;
+      width: min(78vw, 20rem);
+      aspect-ratio: 260 / 320;
+      margin: clamp(1.5rem, 7vw, 2.5rem) auto 2rem;
+      filter: drop-shadow(0 1rem 1.5rem rgba(0, 0, 0, .3));
+    }
+
+    .star {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 50%;
+      display: grid;
+      width: 3.25rem;
+      height: 3.25rem;
+      padding: 0;
+      place-items: center;
+      transform: translateX(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--gold);
+      font-size: clamp(2rem, 10vw, 2.65rem);
+      line-height: 1;
+      cursor: pointer;
+      animation: star-glow 2.4s ease-in-out infinite;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .foliage {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #39a56a 0%, #187947 48%, #0d4b37 100%);
+      filter: drop-shadow(0 .35rem .25rem rgba(0, 0, 0, .16));
+    }
+
+    .tier-one {
+      top: 14%;
+      width: 55%;
+      height: 35%;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .tier-two {
+      top: 31%;
+      width: 77%;
+      height: 39%;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .tier-three {
+      top: 49%;
+      width: 100%;
+      height: 40%;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .trunk {
+      position: absolute;
+      top: 84%;
+      left: 50%;
+      width: 15%;
+      height: 13%;
+      transform: translateX(-50%);
+      border-radius: .2rem .2rem .35rem .35rem;
+      background: linear-gradient(90deg, #58321f, #8b5636 48%, #58321f);
+    }
+
+    .light {
+      position: absolute;
+      z-index: 3;
+      display: grid;
+      width: clamp(2.6rem, 12vw, 3rem);
+      aspect-ratio: 1;
+      padding: 0;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 2px solid rgba(255, 255, 255, .86);
+      border-radius: 50%;
+      background: #41404a;
+      color: #fff;
+      box-shadow: 0 .3rem .6rem rgba(0, 0, 0, .3);
+      font-size: .9rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .2s ease, background .25s ease, box-shadow .25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .light:hover:not(:disabled),
+    .light:focus-visible:not(:disabled) {
+      transform: translate(-50%, -50%) scale(1.12);
+      outline: none;
+      box-shadow: 0 0 0 .22rem rgba(255, 255, 255, .18), 0 0 1rem rgba(255, 226, 138, .5);
+    }
+
+    .light:active:not(:disabled) {
+      transform: translate(-50%, -50%) scale(.94);
+    }
+
+    .light.on {
+      border-color: #fff6cf;
+      background: #ffdf71;
+      color: #3a2a19;
+      box-shadow: 0 0 .65rem .16rem rgba(255, 226, 138, .72), 0 0 1.5rem rgba(255, 190, 75, .48);
+      animation: light-glow 2s ease-in-out infinite;
+    }
+
+    .light:disabled {
+      cursor: default;
+    }
+
+    .light-one {
+      top: 21.9%;
+      left: 50%;
+    }
+
+    .light-two {
+      top: 39.1%;
+      left: 38.5%;
+    }
+
+    .light-three {
+      top: 39.1%;
+      left: 65.4%;
+    }
+
+    .light-four {
+      top: 59.4%;
+      left: 28.9%;
+    }
+
+    .light-five {
+      top: 59.4%;
+      left: 75%;
+    }
+
+    #cards {
+      display: grid;
+      gap: 1rem;
+      width: min(100%, 40rem);
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .card,
+    #finalLetter {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .62);
+      border-radius: 1.25rem;
+      background: linear-gradient(145deg, #fffdfd, #fff4f7);
+      color: var(--card-text);
+      box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .25);
+      text-align: left;
+    }
+
+    .card {
+      padding: clamp(.75rem, 4vw, 1.2rem);
+      animation: card-arrive .55s cubic-bezier(.2, .8, .2, 1) both;
+      scroll-margin-block: 1rem;
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: clamp(13rem, 67vw, 27rem);
+      max-height: 65vh;
+      border-radius: .9rem;
+      background: #e9dfe4;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .card p {
+      margin: 1rem .2rem .25rem;
+      font-size: clamp(1rem, 4vw, 1.08rem);
+      line-height: 1.65;
+    }
+
+    .card b,
+    #finalLetter b {
+      color: var(--rose-deep);
+    }
+
+    #finalLetter {
+      width: min(100%, 40rem);
+      margin: 1.25rem auto 0;
+      padding: clamp(1.25rem, 5vw, 2rem);
+      border: 1px solid rgba(255, 111, 157, .35);
+      box-shadow: 0 1.2rem 3.2rem rgba(216, 63, 112, .16), 0 1rem 2.5rem rgba(0, 0, 0, .22);
+      scroll-margin-block: 1rem;
+      animation: card-arrive .65s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    #finalLetter h2 {
+      margin: 0 0 1rem;
+      color: #8d3154;
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 6vw, 2.15rem);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    #finalLetter p {
+      font-size: clamp(.98rem, 3.8vw, 1.06rem);
+      line-height: 1.7;
+    }
+
+    #finalLetter .signature {
+      text-align: right;
+    }
+
+    .love-button {
+      display: block;
+      width: 100%;
+      min-height: 3.5rem;
+      margin-top: 1.25rem;
+      padding: .85rem 1.25rem;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(110deg, #d83f70, #f06491);
+      color: #fff;
+      box-shadow: 0 .55rem 1.25rem rgba(216, 63, 112, .28);
+      font-size: 1rem;
+      font-weight: 750;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .love-button:hover,
+    .love-button:focus-visible {
+      transform: translateY(-2px);
+      outline: 3px solid rgba(216, 63, 112, .25);
+      outline-offset: 3px;
+      box-shadow: 0 .8rem 1.5rem rgba(216, 63, 112, .34);
+      filter: brightness(1.06);
+    }
+
+    .love-button:active {
+      transform: scale(.98);
+    }
+
+    .footer {
+      margin: 2rem 0 0;
+      color: rgba(255, 249, 251, .62);
+      font-size: .75rem;
+    }
+
+    .heart {
+      position: fixed;
+      z-index: 5;
+      bottom: -.5rem;
+      pointer-events: none;
+      animation: float-up 3.2s ease-out forwards;
+      will-change: transform, opacity;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @keyframes star-glow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 .2rem rgba(255, 226, 138, .6));
+        transform: translateX(-50%) scale(1);
+      }
+
+      50% {
+        filter: drop-shadow(0 0 .9rem rgba(255, 226, 138, .95));
+        transform: translateX(-50%) scale(1.12);
+      }
+    }
+
+    @keyframes light-glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 .6rem .12rem rgba(255, 226, 138, .62), 0 0 1.2rem rgba(255, 190, 75, .38);
+      }
+
+      50% {
+        box-shadow: 0 0 .8rem .25rem rgba(255, 226, 138, .82), 0 0 1.6rem rgba(255, 190, 75, .56);
+      }
+    }
+
+    @keyframes card-arrive {
+      from {
+        opacity: 0;
+        transform: translateY(1.1rem) scale(.99);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes float-up {
+      to {
+        transform: translate3d(var(--drift), -110vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (min-width: 700px) {
+      .container {
+        padding-top: 3.25rem;
+      }
+
+      .tree {
+        width: min(38vw, 20rem);
+        margin-top: 2rem;
+      }
+
+      .love-button {
+        width: auto;
+        min-width: 17rem;
+        margin-inline: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <main class="container">
+    <p class="eyebrow">🎄 24 DE DICIEMBRE 🎄</p>
+    <h1>Juanita, esta Navidad<br><span>solo se prende con vos</span></h1>
+    <p class="intro">Toca las 5 luces del árbol. Cada luz es un recuerdo nuestro.</p>
+
+    <div class="progress-wrap">
+      <div id="progress" role="progressbar" aria-label="Luces prendidas" aria-valuemin="0" aria-valuemax="5"
+        aria-valuenow="0">
+        <div id="bar"></div>
+      </div>
+      <p id="count" aria-live="polite">Luces prendidas: 0 / 5</p>
+    </div>
+
+    <section class="tree" aria-label="Árbol de Navidad interactivo">
+      <button class="star" id="star" type="button" aria-label="La estrella de mi árbol">⭐</button>
+      <div class="foliage tier-one" aria-hidden="true"></div>
+      <div class="foliage tier-two" aria-hidden="true"></div>
+      <div class="foliage tier-three" aria-hidden="true"></div>
+      <div class="trunk" aria-hidden="true"></div>
+      <button class="light light-one" type="button" data-light="0" aria-label="Prender luz 1"
+        aria-pressed="false">1</button>
+      <button class="light light-two" type="button" data-light="1" aria-label="Prender luz 2"
+        aria-pressed="false">2</button>
+      <button class="light light-three" type="button" data-light="2" aria-label="Prender luz 3"
+        aria-pressed="false">3</button>
+      <button class="light light-four" type="button" data-light="3" aria-label="Prender luz 4"
+        aria-pressed="false">4</button>
+      <button class="light light-five" type="button" data-light="4" aria-label="Prender luz 5"
+        aria-pressed="false">5</button>
+    </section>
+
+    <section id="cards" aria-label="Recuerdos"></section>
+
+    <section id="finalLetter" aria-labelledby="letter-title" hidden>
+      <h2 id="letter-title">💌 Mi carta para vos, Juanita</h2>
+      <p>Juanita, si llegaste hasta acá es porque prendiste todo mi árbol, así como prendés todos mis días.</p>
+      <p>Tenés unos ojitos muy lindos, una sonrisa que me desarma, y un corazón que es puro amor. Sos romántica, sos
+        recochera, sos TODO lo que yo quiero.</p>
+      <p>Esta Navidad no te quiero regalar algo que se acabe. Te quiero regalar esto: mi tiempo, mis chistes malos y mis
+        abrazos para siempre.</p>
+      <p><b>¿Pasamos esta y todas las Navidades juntos?</b></p>
+      <p class="signature">— Con todo mi amor, Sebastian ❤️</p>
+      <button class="love-button" id="loveButton" type="button">Toca acá si me amas ❤️</button>
+    </section>
+
+    <p class="footer">Hecho con amor, solo para Juanita - 24 Dic</p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const messages = [
+      { img: "assets/foto1.jpg.jpeg", title: "Tus ojitos ✨", text: "Juanita, tenés unos ojitos muy lindos, pero lo más lindo es que cuando me miran, yo me siento en casa. Mirá esa mirada, hasta la ciudad se pone celosa." },
+      { img: "assets/foto2.jpg.jpeg", title: "Tu ternura 🐶", text: "Tu sonrisa. Vos tenés el corazón más tierno del mundo, por eso te amo tanto. Hasta el perrito sabe que sos la más linda." },
+      { img: "assets/foto3.jpg.jpeg", title: "Mi lugar favorito 🤍", text: "Mi lugar favorito. Atrás tuyo abrazándote, como siempre quiero estar. No hay foto donde no te veas hermosa." },
+      { img: "assets/foto4.jpg.jpeg", title: "Nosotros, a lo real 😜", text: "Nosotros en nuestro modo más real, recochando. Así te amo, en lo simple y en lo nuestro." },
+      { img: "assets/foto5.jpg.jpeg", title: "Pegadita a mí 💋", text: "Vos pegadita a mí, haciendo pucheros. Si la Navidad fuera una persona, serías vos." }
+    ];
+
+    const opened = new Set();
+    const cards = document.getElementById("cards");
+    const progress = document.getElementById("progress");
+    const bar = document.getElementById("bar");
+    const count = document.getElementById("count");
+    const finalLetter = document.getElementById("finalLetter");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function openLight(index, button) {
+      if (opened.has(index)) return;
+
+      opened.add(index);
+      button.classList.add("on");
+      button.disabled = true;
+      button.setAttribute("aria-pressed", "true");
+
+      const total = opened.size;
+      bar.style.width = `${total * 20}%`;
+      progress.setAttribute("aria-valuenow", String(total));
+      count.textContent = `Luces prendidas: ${total} / 5`;
+
+      const memory = messages[index];
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const image = document.createElement("img");
+      image.src = memory.img;
+      image.alt = memory.title;
+      image.loading = "lazy";
+
+      const caption = document.createElement("p");
+      const title = document.createElement("b");
+      title.textContent = memory.title;
+      caption.append(title, document.createElement("br"), document.createTextNode(memory.text));
+
+      card.append(image, caption);
+      cards.append(card);
+      card.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "start" });
+
+      if (total === messages.length) {
+        window.setTimeout(() => {
+          finalLetter.hidden = false;
+          finalLetter.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "start" });
+          loveExplosion();
+        }, 600);
+      }
+    }
+
+    function loveExplosion() {
+      const symbols = ["❤️", "💖", "✨", "🎄"];
+      for (let i = 0; i < 40; i += 1) {
+        const heart = document.createElement("span");
+        heart.className = "heart";
+        heart.setAttribute("aria-hidden", "true");
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = `${Math.random() * 100}vw`;
+        heart.style.fontSize = `${20 + Math.random() * 20}px`;
+        heart.style.setProperty("--drift", `${(Math.random() - .5) * 30}vw`);
+        document.body.append(heart);
+        window.setTimeout(() => heart.remove(), 3400);
+      }
+    }
+
+    document.querySelectorAll(".light").forEach((button) => {
+      button.addEventListener("click", () => openLight(Number(button.dataset.light), button));
+    });
+
+    document.getElementById("star").addEventListener("click", () => {
+      window.alert("⭐ Vos sos la estrella de mi árbol, Juanita");
+    });
+    document.getElementById("loveButton").addEventListener("click", loveExplosion);
+
+    function initSnow() {
+      const canvas = document.getElementById("snow");
+      const context = canvas.getContext("2d");
+      if (!context) return;
+
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+      let frame = 0;
+
+      function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        flakes = Array.from({ length: Math.min(110, Math.ceil(width / 7)) }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: .7 + Math.random() * 2,
+          speed: .35 + Math.random() * .85,
+          drift: (Math.random() - .5) * .45,
+          opacity: .25 + Math.random() * .55
+        }));
+        draw();
+      }
+
+      function draw() {
+        context.clearRect(0, 0, width, height);
+        flakes.forEach((flake) => {
+          context.beginPath();
+          context.fillStyle = `rgba(255, 250, 255, ${flake.opacity})`;
+          context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          context.fill();
+        });
+      }
+
+      function animate() {
+        flakes.forEach((flake) => {
+          flake.y += flake.speed;
+          flake.x += flake.drift;
+          if (flake.y > height + 4) {
+            flake.y = -4;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x < -4) flake.x = width + 4;
+          if (flake.x > width + 4) flake.x = -4;
+        });
+        draw();
+        frame = window.requestAnimationFrame(animate);
+      }
+
+      resize();
+      if (!prefersReducedMotion.matches) frame = window.requestAnimationFrame(animate);
+      window.addEventListener("resize", resize, { passive: true });
+      prefersReducedMotion.addEventListener?.("change", (event) => {
+        if (event.matches) {
+          window.cancelAnimationFrame(frame);
+          draw();
+        } else {
+          window.cancelAnimationFrame(frame);
+          frame = window.requestAnimationFrame(animate);
+        }
+      });
+    }
+
+    initSnow();
+  </script>
+</body>
+
+</html>
